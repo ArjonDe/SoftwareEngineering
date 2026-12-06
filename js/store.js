@@ -11,6 +11,7 @@
     git: { done: {}, cmds: 0 },
     pg: null,         // Playground-Modell
     pgChecks: 0,
+    labs: {},         // Trainer-Punkte der Lernseiten
     notes: {}         // Thema -> Text
   });
   let state = blank();

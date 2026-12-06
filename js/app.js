@@ -28,7 +28,7 @@
     el.innerHTML = `<div class="qbox">
       ${opt.head || ''}
       <div class="qtext">${q.q}</div>
-      ${q.diag ? App.diagram(q.diag) : ''}
+      ${q.diag ? App.diagram(q.diag) : ''}${q.svg ? `<div class="sheet">${typeof q.svg === 'function' ? q.svg() : q.svg}</div>` : ''}
       <div class="opts" role="group">${q.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${keys[i]}</span><span>${o}</span></button>`).join('')}</div>
       <div class="fbx"></div></div>`;
     let done = false;
@@ -85,8 +85,8 @@
     el.innerHTML = `
       <div class="grid2">
         <div>
-          <h1>UML verstehen, nicht auswendig lernen.</h1>
-          <p class="lead">Alle Themen aus Vorlesung 01–04, den Moodle-Quizzen und deinen Mitschriften – mit echten Diagrammen, ${B.all.length} automatisch erzeugten Fragen, einem Zeichen-Playground mit Korrektur und einem GitLab-Simulator.</p>
+          <h1>Software Engineering verstehen, nicht auswendig lernen.</h1>
+          <p class="lead">Alle Themen aus Vorlesung 01–04, den Moodle-Quizzen SE02–SE04, deinen Mitschriften und euren OBD2-Artefakten: Grundlagen, Prozesse, Requirements Engineering, Use Cases und User Stories, UML-Klassen-, Aktivitäts-, Zustands-, Sequenz- und Komponentendiagramme, Architektur und GitLab – mit ${B.all.length} Fragen, Simulatoren und Trainern.</p>
           ${App.diagram(HERO, { alt: 'Die fünf Beziehungsarten aus der Mitschrift vom 01.12.' })}
           <p class="small muted">Die fünf Beziehungen aus deiner Mitschrift vom 01.12.: Assoziation „kennt“, Aggregation „ist Teil von“, Komposition „exklusives Teil von“, Vererbung „ist ein“, Realisierung „implementiert“.</p>
         </div>
@@ -109,6 +109,12 @@
       <div class="grid3">
         ${[
           ['#karte', 'Wissenslandkarte', 'Alle Themen, Definitionen und Zusammenhänge der Vorlesungen als klickbare Karte.'],
+          ['#grundlagen', 'Grundlagen (V01)', 'Software, Software Engineering nach Bauer 1968, Fehlschläge, Lebenszyklus.'],
+          ['#prozesse', 'Prozesse (V02)', 'Wasserfall, V-Modell, iterativ vs. inkrementell, Agiles Manifest, 12 Prinzipien, Scrum, XP-Praktiken.'],
+          ['#re', 'Requirements Engineering (V03)', 'Anforderungsarten, Lasten-/Pflichtenheft, Stakeholder-Matrix, Erhebung, Dokumentation, Validierung.'],
+          ['#stories', 'Use Cases & User Stories (V03)', 'Use-Case-Diagramm, include/extend, Cockburn-Template, INVEST, Story-Check.'],
+          ['#verhalten', 'Verhaltensdiagramme (V04)', 'Token-Simulator, Automaten-Tester für Ereignisfolgen, Sequenzdiagramm-Fehlerfinder.'],
+          ['#architektur', 'Komponenten & Architektur (V04)', 'Stachowiak, 14 UML-Typen, Komponentendiagramm, Kopplung/Kohäsion, Patterns.'],
           ['#multi', 'Multiplizitäten', '0..1 bis 4..7: Definition, Diagramm, Beispiele, Gegenbeispiele, Klausurhinweise, Live-Explorer.'],
           ['#trainer', 'Multiplizitäten-Trainer', 'Fünf Aufgabentypen inkl. Drag & Drop und Diagramm vervollständigen.'],
           ['#ak', 'Aggregation vs. Komposition', 'Auto → Motor, Bibliothek → Buch, Haus → Räume … mit Begründung.'],
@@ -171,8 +177,8 @@
       <ul><li><b>01.12., „Kapitel ◁— Unterpunkte“ als Vererbung:</b> Ein Unterpunkt ist kein Kapitel, sondern Teil davon → Komposition. Besser: <i>Lehrbuch ist ein Buch</i>.</li>
       <li><b>01.12., ② Bibliothek ◆— Bibliotheksnutzer mit 1..*:</b> Ein Teil darf zu höchstens einem Ganzen gehören, und Nutzer existieren unabhängig → Assoziation.</li>
       <li><b>01.12., ③ Buch 0..10 — 0..1 Nutzer:</b> Ein Nutzer leiht 0 bis 10 Bücher; ein Buch ist von höchstens einem Nutzer ausgeliehen.</li></ul>`;
-    const links = { proc: ['prozesse', 'Quiz Prozesse'], wf: ['prozesse', 'Quiz Prozesse'], agile: ['prozesse', 'Quiz Prozesse'], re: ['re', 'Quiz RE'], types: ['re', 'Quiz RE'], uc: ['re', 'Quiz RE'], us: ['re', 'Quiz RE'], uml: ['uml', 'Quiz UML'], beh: ['uml', 'Quiz UML'], arch: ['uml', 'Quiz UML'], cd: ['klassen', 'Quiz Klassendiagramm'], mult: ['multi', 'Quiz Multiplizitäten'], ak: ['agg', 'Quiz Aggregation'], se: ['grundlagen', 'Quiz Grundlagen'] };
-    const extra = { mult: '#multi', ak: '#ak', git: '#git', cd: '#playground', obd: '#playground' };
+    const links = { proc: ['prozesse', 'Quiz Prozesse'], wf: ['prozesse', 'Quiz Prozesse'], agile: ['prozesse', 'Quiz Prozesse'], re: ['re', 'Quiz RE'], types: ['re', 'Quiz RE'], uc: ['stories', 'Quiz Use Cases & Stories'], us: ['stories', 'Quiz Use Cases & Stories'], uml: ['uml', 'Quiz UML'], beh: ['aktivitaet', 'Quiz Verhaltensdiagramme'], arch: ['architektur', 'Quiz Architektur'], cd: ['klassen', 'Quiz Klassendiagramm'], mult: ['multi', 'Quiz Multiplizitäten'], ak: ['agg', 'Quiz Aggregation'], se: ['grundlagen', 'Quiz Grundlagen'] };
+    const extra = { mult: '#multi', ak: '#ak', git: '#git', cd: '#playground', obd: '#stories', proc: '#prozesse', wf: '#prozesse', agile: '#prozesse', re: '#re', types: '#re', uc: '#stories', us: '#stories', beh: '#verhalten', arch: '#architektur', uml: '#architektur', se: '#grundlagen' };
     $$('.node', el).forEach(b => b.onclick = () => {
       $$('.node', el).forEach(x => x.classList.toggle('on', x === b));
       const n = D.MAP.nodes.find(x => x.id === b.dataset.id), l = links[n.id];
@@ -375,19 +381,11 @@
   /* ---------- Prüfungsmodus ---------- */
   views.pruefung = el => {
     const hist = S.s.exams.slice().reverse();
-    el.innerHTML = `<h1>Prüfungsmodus</h1><p class="lead">15 zufällige Aufgaben rund um UML-Diagramme: Beziehungstyp, Multiplizität, Vererbung, Interface, Aggregation und Komposition. Die Zeit läuft mit, Ergebnisse werden gespeichert.</p>
-      <div class="grid2"><div id="ex"><div class="card"><h3>Bereit?</h3><p>Ohne Hilfsmittel, eine Antwort pro Aufgabe, keine Rückkehr. Plane etwa 20 Minuten ein.</p><button class="pri" id="exs">Prüfung starten</button></div></div>
+    el.innerHTML = `<h1>Prüfungsmodus</h1><p class="lead">Zwei Varianten: die <b>Gesamtklausur</b> mischt 30 Aufgaben aus allen Vorlesungen (Grundlagen, Prozesse, RE, Use Cases/Stories, alle UML-Diagramme, Architektur), die <b>UML-Klausur</b> 15 Aufgaben nur zu Klassendiagrammen. Die Zeit läuft mit, Ergebnisse werden gespeichert.</p>
+      <div class="grid2"><div id="ex"><div class="card"><h3>Bereit?</h3><p>Ohne Hilfsmittel, eine Antwort pro Aufgabe, keine Rückkehr. Plane etwa 20 Minuten ein.</p><div class="row"><button class="pri" id="exa">Gesamtklausur (30)</button><button id="exs">UML-Klausur (15)</button></div></div></div>
       <div class="card"><h3>Bisherige Prüfungen</h3>${hist.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Datum</th><th>Punkte</th><th>Zeit</th></tr></thead><tbody>${hist.map(h => `<tr><td>${fmtDate(h.d)}</td><td>${h.s}/${h.n} (${pct(h.s, h.n)} %)</td><td>${Math.floor(h.sec / 60)}:${String(h.sec % 60).padStart(2, '0')} min</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Noch keine Prüfung abgelegt.</p>'}</div></div>`;
-    $('#exs', el).onclick = () => {
-      const pick = (f, n) => B.shuffle(B.all.filter(f), Date.now() % 1e6 + n).slice(0, n);
-      const qs = B.shuffle([
-        ...pick(q => q.id.startsWith('k-rel-'), 3),
-        ...pick(q => q.typ === 3 || q.typ === 5, 3),
-        ...pick(q => (q.cat === 'agg' || q.cat === 'komp') && q.diag, 3),
-        ...pick(q => q.cat === 'vererb' && q.diag, 2),
-        ...pick(q => q.cat === 'iface' && q.diag, 2),
-        ...pick(q => q.typ === 'java' || q.typ === 'sichtbarkeit', 2)
-      ], Date.now() % 777);
+    const pick = (f, n) => B.shuffle(B.all.filter(f), Date.now() % 1e6 + n).slice(0, n);
+    const start = qs => {
       const t0 = Date.now(), box = $('#ex', el);
       box.innerHTML = `<p class="small muted" id="clock"></p><div id="exq"></div>`;
       const tick = setInterval(() => { const c = $('#clock', el); if (!c) return clearInterval(tick); const s = Math.round((Date.now() - t0) / 1000); c.textContent = `Laufzeit ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
@@ -398,6 +396,26 @@
         $('#exq', el).insertAdjacentHTML('afterbegin', `<div class="fb ${ok / n >= .5 ? 'ok' : 'bad'}" style="margin-bottom:12px">Grobe Einordnung: ${note} (Richtwert, keine offizielle Notenskala). Ergebnis gespeichert.</div>`);
       });
     };
+    $('#exs', el).onclick = () => start(B.shuffle([
+      ...pick(q => q.id.startsWith('k-rel-'), 3),
+      ...pick(q => q.typ === 3 || q.typ === 5, 3),
+      ...pick(q => (q.cat === 'agg' || q.cat === 'komp') && q.diag, 3),
+      ...pick(q => q.cat === 'vererb' && q.diag, 2),
+      ...pick(q => q.cat === 'iface' && q.diag, 2),
+      ...pick(q => q.typ === 'java' || q.typ === 'sichtbarkeit', 2)
+    ], Date.now() % 777));
+    $('#exa', el).onclick = () => start(B.shuffle([
+      ...pick(q => q.cat === 'grundlagen', 3),
+      ...pick(q => q.cat === 'prozesse', 4),
+      ...pick(q => q.cat === 're', 4),
+      ...pick(q => q.cat === 'stories', 4),
+      ...pick(q => q.cat === 'klassen' || q.cat === 'multi', 3),
+      ...pick(q => ['agg', 'komp', 'vererb', 'iface'].includes(q.cat), 2),
+      ...pick(q => q.cat === 'aktivitaet', 3),
+      ...pick(q => q.cat === 'zustand', 3),
+      ...pick(q => q.cat === 'sequenz', 2),
+      ...pick(q => q.cat === 'architektur' || q.cat === 'uml', 2)
+    ], Date.now() % 991));
   };
 
   /* ---------- Notizen & Fehler ---------- */
