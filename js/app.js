@@ -108,6 +108,8 @@
       <h2>Module</h2>
       <div class="grid3">
         ${[
+          ['#vorbereitung', 'Klausurvorbereitung', 'Alle Klausurthemen mit Lernzielen, Kernwissen, Fallen, Musteraufgaben, Moodle-Originalfragen und Checkliste.'],
+          ['#exact', 'Klausur Exact', 'Probeklausur unter Prüfungsbedingungen: 90 Minuten, 100 Punkte, drei Varianten, mit Bewertungsschema.'],
           ['#karte', 'Wissenslandkarte', 'Alle Themen, Definitionen und Zusammenhänge der Vorlesungen als klickbare Karte.'],
           ['#grundlagen', 'Grundlagen (V01)', 'Software, Software Engineering nach Bauer 1968, Fehlschläge, Lebenszyklus.'],
           ['#prozesse', 'Prozesse (V02)', 'Wasserfall, V-Modell, iterativ vs. inkrementell, Agiles Manifest, 12 Prinzipien, Scrum, XP-Praktiken.'],

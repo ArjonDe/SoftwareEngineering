@@ -88,8 +88,17 @@
     }
     const lab = (pt, dir, txt, side) => {
       if (!txt) return '';
-      const off = (r.t === 'agg' || r.t === 'comp') && side === 'a' ? 32 : 16;
-      const x = pt.x + dir * ux * off + nx * 13, y = pt.y + dir * uy * off + ny * 13 + 4;
+      const base = (r.t === 'agg' || r.t === 'comp') && side === 'a' ? 32 : 16;
+      const C = side === 'a' ? A : B, hw = String(txt).length * 4.2 + 3;
+      const hits = (x, y) => x + hw > C.x && x - hw < C.x + C._w && y > C.y - 1 && y - 13 < C.y + C._h;
+      let x, y;
+      // erst beide Seiten der Linie probieren, dann weiter von der Klasse weg
+      outer: for (let off = base; off <= base + 48; off += 8) {
+        for (const sgn of [1, -1]) {
+          x = pt.x + dir * ux * off + sgn * nx * 13; y = pt.y + dir * uy * off + sgn * ny * 13 + 4;
+          if (!hits(x, y)) break outer;
+        }
+      }
       return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="u-mult${txt === '?' ? ' q' : ''}">${esc(txt)}</text>`;
     };
     if (r.t !== 'gen' && r.t !== 'real') { s += lab(p, 1, r.ma, 'a'); s += lab(q, -1, r.mb, 'b'); }
